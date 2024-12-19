@@ -1,0 +1,24 @@
+$static-path: '..' !default;
+
+// Add an image as banner
+
+$homepage-bg-image: url('#{$static-path}/images/sabelity-banner.png');
+
+
+$primary : #FF9F00;
+$secondary: #454545;
+
+$brand: #0060FF;
+$success: #178253;
+$info: #440000;
+$danger: #C32D3A;
+$warning: #FFD900;
+$light: #E1DDDB;
+$dark: #273F2F;
+$accent-a: #00BBF9;
+$accent-b: #FFEE88;
+
+
+
+// Initialize the Open edX Bootstrap theme
+@import 'edx-bootstrap/sass/open-edx/theme';
