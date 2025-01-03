@@ -1,4 +1,249 @@
 
+body {
+    color: black;
+}
+
+.courses-container {
+    background: #F0F0F0;
+    position: relative;
+}
+
+// Hide important dates from course about
+.course-info .course-sidebar .important-dates {
+    display: none;
+}
+
+.outer-wrapper,
+.title,
+.heading-group {
+    position: relative;
+    z-index: 1;
+}
+
+.home>header .outer-wrapper {
+    max-width: 100% !important;
+    padding: 6vh;
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    flex-wrap: wrap;
+}
+
+/* Home banner  */
+
+.home-banner {
+    width: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 3% 0 1%;
+    position: relative;
+}
+
+.background-imagen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 45%;
+    z-index: 0;
+}
+
+.logo-banner {
+    position: absolute;
+    margin: 2%;
+}
+
+.logo-home {
+    width: 20rem;
+    height: auto;
+}
+
+.home-banner-title {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #ff9f00;
+    font-family: 'Open Sans';
+    padding-top: 9rem;
+    padding-bottom: 5rem;
+    margin: 0;
+}
+
+.home>header .home-banner-info {
+    width: auto;
+    display: flex;
+    justify-content: space-between;
+    padding: 3rem 2rem 5rem;
+    margin: 0 6%;
+    position: relative;
+}
+
+.enroll-button {
+    padding: 10px 21px;
+    border-radius: 8px;
+    color: black !important;
+    background: #ffb740;
+    border: 1px solid #ffb740;
+    font-size: 18px !important;
+    font-style: normal;
+    line-height: 24px;
+    font-family: 'Open Sans' !important;
+    text-decoration-line: none !important;
+    text-shadow: none;
+    margin: 1%;
+}
+
+.enroll-button:hover {
+    background-color: white;
+    text-decoration: none !important;
+    border: 1px solid #ffb740;
+}
+
+.sign-in-button,
+.sign-in-button:not(.btn),
+.sign-in-button:visited:not(.btn) {
+    padding: 10px 21px;
+    border-radius: 8px;
+    color: black !important;
+    background: #ffb740;
+    border: 1px solid #ffb740;
+    font-size: 18px !important;
+    font-style: normal;
+    line-height: 24px;
+    font-family: 'Open Sans' !important;
+    text-decoration-line: none !important;
+    text-shadow: none;
+    margin: 1%;
+}
+
+.sign-in-button:hover,
+.sign-in-button:not(.btn):hover,
+.sign-in-button:visited:not(.btn):hover {
+    background-color: white;
+    text-decoration: none !important;
+    border: 1px solid #ffb740;
+}
+
+.home>header {
+    height: auto;
+    box-shadow: none;
+}
+
+/* Hide start date from course cards  */
+
+.courses-container .courses .course .course-info .course-date {
+    display: none;
+}
+
+/* RESPONSIVE  */
+
+@media screen and (max-width: 990px) {
+    .home-banner-title {
+        text-align: center;
+    }
+
+    .buttons-container {
+        text-align: center;
+    }
+
+    .home > header .home-banner-info{
+        margin: 0;
+    }
+}
+
+// Delete blank space in zoom-out mode
+
+.content-wrapper {
+    max-width: 100% !important;
+    margin: 0;
+}
+
+// Filters Select
+
+.find-courses .search-facets.phone-menu {
+    border-radius: 10px;
+}
+
+.filter-section {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 1%;
+    padding: 2%;
+}
+
+.courses-container .courses .courses-listing .courses-listing-item {
+    display: block;
+    justify-content: center;
+    margin: 0 0 30px 0;
+    max-height: 360px;
+}
+
+/* Contenedor personalizado para el select */
+.custom-select-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 200px;
+}
+
+.custom-select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 38px;
+    padding: 0 0 0 40px;
+    border-radius: 10px;
+    background-color: white;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+}
+
+@media (max-width: 620px) {
+    .filter-section {
+        flex-direction: column;
+    }
+
+    .title-search {
+        padding: 1%;
+        padding-top: 1.5rem;
+    }
+}
+
+.courses-container .courses .course {
+    width: 300px;
+    border: 1px solid #ccc;
+    padding: 2%;
+    background-color: white;
+}
+
+.course-image {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6%;
+}
+
+.course-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6%;
+}
+
+.courses-listing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
 
 // Fonts
 @import "fonts";
