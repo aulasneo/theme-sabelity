@@ -1,6 +1,9 @@
-
 body {
     color: black;
+}
+
+.cc-grower {
+    display: flex;
 }
 
 .courses-container {
@@ -47,13 +50,16 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 45%;
+    // opacity: 45%;
     z-index: 0;
 }
 
 .logo-banner {
     position: absolute;
     margin: 2%;
+    display: flex;
+    justify-content: center;
+    width: 100%;
 }
 
 .logo-home {
@@ -69,15 +75,22 @@ body {
     padding-top: 9rem;
     padding-bottom: 5rem;
     margin: 0;
+    text-align: center;
+    text-shadow: 5px 5px 3px rgba(255, 255, 255, 0.6);
+}
+
+.home>header {
+    display: flex;
+    justify-content: center;
 }
 
 .home>header .home-banner-info {
-    width: auto;
+    width: 100%;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     padding: 3rem 2rem 5rem;
-    margin: 0 6%;
     position: relative;
+    margin: 0;
 }
 
 .enroll-button {
@@ -137,20 +150,12 @@ body {
     display: none;
 }
 
-/* RESPONSIVE  */
+.left-section {
+    width: 100%;
+}
 
-@media screen and (max-width: 990px) {
-    .home-banner-title {
-        text-align: center;
-    }
-
-    .buttons-container {
-        text-align: center;
-    }
-
-    .home > header .home-banner-info{
-        margin: 0;
-    }
+.buttons-container {
+    text-align: center;
 }
 
 // Delete blank space in zoom-out mode
@@ -180,6 +185,11 @@ body {
     justify-content: center;
     margin: 0 0 30px 0;
     max-height: 360px;
+}
+
+.courses-listing-item {
+   width: auto !important;
+   margin: 0;
 }
 
 /* Contenedor personalizado para el select */
@@ -217,8 +227,8 @@ body {
 .courses-container .courses .course {
     width: 300px;
     border: 1px solid #ccc;
-    padding: 2%;
     background-color: white;
+    border-radius: 16px;
 }
 
 .course-image {
@@ -228,14 +238,31 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 6%;
+    border-radius: 16px 16px 0 0;
 }
 
 .course-image img {
     width: 100%;
-    height: 100%;
+    height: 180px;
     object-fit: cover;
-    border-radius: 6%;
+    border-radius: 16px 16px 0 0;
+}
+
+.courses-container .courses .course .course-image .cover-image {
+    height: 180px;
+}
+
+.courses-container .courses .course .course-image .cover-image img {
+    height: 180px;
+}
+
+.courses-container .courses .course .course-image .cover-image::before {
+    border-radius: 16px 16px 0 0;
+    height: 180px;
+}
+
+.courses-container .courses .course .course-image .cover-image .learn-more {
+    top: 70px;
 }
 
 .courses-listing {
@@ -243,6 +270,12 @@ body {
     flex-wrap: wrap;
     gap: 20px;
     justify-content: center;
+}
+
+.content-wrapper {
+    max-width: 100% !important;
+    margin: 0;
+    background: #F0F0F0;
 }
 
 // Fonts
