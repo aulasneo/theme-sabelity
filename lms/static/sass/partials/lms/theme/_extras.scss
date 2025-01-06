@@ -43,15 +43,53 @@ body {
     position: relative;
 }
 
-.background-imagen {
+.background-video {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    // opacity: 45%;
-    z-index: 0;
+}
+
+@media screen and (max-width: 990px) {
+    .course-info header.course-profile .intro-inner-wrapper>div.table {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+
+    .background-video {
+        height: 100%;
+    }
+}
+
+@media (max-width: 360px) {
+    .home>header .home-banner-info {
+        height: auto;
+    }
+}
+
+@media screen and (max-width: 540px) {
+    .background-video {
+        height: 110%;
+    }
+}
+
+@media (max-width: 375px) {
+    .home>header {
+        height: auto;
+    }
+
+    .background-video {
+        height: 135%;
+    }
+
+    .home>header .home-banner-info {
+        height: auto;
+    }
 }
 
 .logo-banner {
@@ -76,7 +114,7 @@ body {
     padding-bottom: 5rem;
     margin: 0;
     text-align: center;
-    text-shadow: 5px 5px 3px rgba(255, 255, 255, 0.6);
+    text-shadow: 0 0 3px white;
 }
 
 .home>header {
@@ -188,8 +226,8 @@ body {
 }
 
 .courses-listing-item {
-   width: auto !important;
-   margin: 0;
+    width: auto !important;
+    margin: 0;
 }
 
 /* Contenedor personalizado para el select */

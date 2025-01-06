@@ -30,7 +30,12 @@ from openedx.core.djangolib.markup import HTML, Text
 <main id="main" aria-label="Content" tabindex="-1">
   <section class="home">
     <header>
-      <img class="background-imagen" src="${static.url('images/sabelity-banner.png')}" />
+      <video tabindex="-1" class="background-video" id="background-video" data-media-target="videojs"
+        data-setup="{&quot;controls&quot;:true,&quot;autoplay&quot;:true,&quot;preload&quot;:&quot;none&quot;,&quot;muted&quot;:true,&quot;loop&quot;:true,&quot;fluid&quot;:false,&quot;aspectRatio&quot;:&quot;16:9&quot;}"
+        preload="none" loop muted autoplay>
+        <source src="https://aulasneo-public-images.s3.us-east-1.amazonaws.com/images/sabelity-banner.mp4"
+          type="video/mp4">
+      </video>
 
       <div class="logo-banner">
         <img class="logo-home" src="${static.url('images/logo.png')}" />
