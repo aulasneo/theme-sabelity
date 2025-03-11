@@ -1,0 +1,197 @@
+<%page expression_filter="h"/>
+<%namespace name='static' file='static_content.html'/>
+<%! from django.utils.translation import gettext as _ %>
+
+<%
+from babel import Locale
+
+# Filtros de idiomas, temas y organizaciones
+language_filters = []
+theme_filters = []
+organization_filters = []
+
+for course in courses:
+    # Filtra lenguajes
+    language_code = course._original_course.language
+    if language_code and language_code not in language_filters:
+        language_filters.append(language_code)
+
+    # Filtra temas
+    theme = course._original_course.other_course_settings.get('course_theme')
+    if theme and theme not in theme_filters:
+        theme_filters.append(theme)
+
+    # Filtra organizaciones
+    org = course._original_course.org
+    if org and org not in organization_filters:
+        organization_filters.append(org)
+
+# Formatea los filtros
+language_filters = [
+    (code, Locale.parse(code).get_language_name().capitalize())
+    for code in language_filters
+]
+
+theme_filters = [(theme, theme.capitalize()) for theme in theme_filters]
+organization_filters = [(code, code.capitalize()) for code in organization_filters]
+%>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const itemsPerPage = 4;
+    let currentPage = 1;
+    let visibleCards = [];
+
+    const cards = Array.from(document.querySelectorAll('.courses-listing-item'));
+    const totalItems = cards.length;
+    const prevButton = document.getElementById('prev-page');
+    const nextButton = document.getElementById('next-page');
+    const paginationContainer = document.getElementById('pagination-numbers');
+    const noCoursesMessage = document.getElementById('no-courses-message');
+    const filterTheme = document.getElementById("filter-theme");
+    const filterOrganization = document.getElementById("filter-organization");
+    const filterLanguage = document.getElementById("filter-language");
+
+    function applyFilters() {
+      const selectedTheme = filterTheme.value;
+      const selectedOrganization = filterOrganization.value;
+      const selectedLanguage = filterLanguage.value;
+
+      if (!selectedTheme && !selectedOrganization && !selectedLanguage) {
+        visibleCards = [...cards];
+      } else {
+        visibleCards = [];
+        for (let card of cards) {
+          const hasTheme = card.dataset.theme === selectedTheme || selectedTheme === "";
+          const hasOrganization = card.dataset.organization === selectedOrganization || selectedOrganization === "";
+          const hasLanguage = card.dataset.language === selectedLanguage || selectedLanguage === "";
+
+          if (hasTheme && hasOrganization && hasLanguage) {
+            visibleCards.push(card);
+          }
+        }
+      }
+      noCoursesMessage.style.display = visibleCards.length > 0 ? 'none' : 'flex';
+      currentPage = 1;
+      updatePagination();
+    }
+
+    function updatePagination() {
+      const totalPages = Math.ceil(visibleCards.length / itemsPerPage);
+      const start = (currentPage - 1) * itemsPerPage;
+      const end = start + itemsPerPage;
+
+      cards.forEach(card => {
+        if (!card.classList.contains('featured')) {
+          card.style.display = 'none';
+        }
+      });
+
+      visibleCards.slice(start, end).forEach(card => {
+        if (!card.classList.contains('featured')) {
+          card.style.display = 'block';
+        }
+      });
+
+      prevButton.disabled = currentPage === 1;
+      nextButton.disabled = currentPage >= totalPages;
+
+      generatePaginationButtons(totalPages);
+    }
+
+    function generatePaginationButtons(totalPages) {
+      paginationContainer.innerHTML = '';
+      for (let i = 1; i <= totalPages; i++) {
+        const button = document.createElement('button');
+        button.textContent = i;
+        button.classList.add('pagination-btn');
+        if (i === currentPage) {
+          button.classList.add('active');
+        }
+        button.addEventListener('click', () => {
+          currentPage = i;
+          updatePagination();
+        });
+        paginationContainer.appendChild(button);
+      }
+    }
+
+    prevButton.addEventListener('click', () => {
+      if (currentPage > 1) {
+        currentPage--;
+        updatePagination();
+      }
+    });
+
+    nextButton.addEventListener('click', () => {
+      if (currentPage < Math.ceil(visibleCards.length / itemsPerPage)) {
+        currentPage++;
+        updatePagination();
+      }
+    });
+
+    filterTheme.addEventListener("change", applyFilters);
+    filterOrganization.addEventListener("change", applyFilters);
+    filterLanguage.addEventListener("change", applyFilters);
+
+    applyFilters();
+  });
+</script>
+
+<section class="courses-container">
+  <section class="find-courses">
+    <div class="filter-section">
+      <div class="custom-select-wrapper">
+        <select class="custom-select" id="filter-theme">
+          <option value="">${_("Tema")}</option>
+          % for code, name in theme_filters:
+          <option value="${code}">${name}</option>
+          % endfor
+        </select>
+      </div>
+
+      <div class="custom-select-wrapper">
+        <select class="custom-select" id="filter-organization">
+          <option value="">${_("Organización")}</option>
+          % for code, name in organization_filters:
+          <option value="${code}">${name}</option>
+          % endfor
+        </select>
+      </div>
+
+      <div class="custom-select-wrapper">
+        <select class="custom-select" id="filter-language">
+          <option value="">${_("Idioma")}</option>
+          % for code, name in language_filters:
+          <option value="${code}">${name}</option>
+          % endfor
+        </select>
+      </div>
+    </div>
+
+    <div class="courses" aria-label="${_(" Lista de cursos")}">
+      <ul class="courses-listing courses-list">
+        % for course in courses:
+        <li class="courses-listing-item"
+          data-theme="${course._original_course.other_course_settings.get('course_theme', '')}"
+          data-organization="${course._original_course.org or ''}"
+          data-language="${course._original_course.language or ''}">
+          <%include file="course.html" args="course=course" />
+        </li>
+        % endfor
+        <div id="no-courses-message" class="no-courses-message" style="display: none;">
+          ${_("No se encontraron cursos con los filtros seleccionados.")}
+        </div>
+      </ul>
+    </div>
+  </section>
+
+    <div class="pagination-container">
+      <div class="pagination-buttons">
+        <button id="prev-page" class="pagination-btn" disabled>${_("<")}</button>
+        <span id="pagination-numbers" class="pagination-numbers"></span>
+        <button id="next-page" class="pagination-btn">${_(">")}</button>
+      </div>
+    </div>
+
+</section>

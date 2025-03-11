@@ -9,12 +9,19 @@ from django.conf import settings
 
 from openedx.core.djangolib.markup import HTML, Text
 %>
+<%!
+import random
+%>
+
+<%
+# Copiamos la lista original de cursos para no modificarla
+all_courses = courses[:]  
+
+# Seleccionamos 2 cursos fijos para destacados sin afectar all_courses
+featured_courses = random.sample(all_courses, min(2, len(all_courses)))
+%>
 
 <style>
-  /* Disable header  */
-  .global-header {
-    display: none;
-  }
 
   /* Delete margin and paddings  */
   .content-wrapper {
@@ -25,36 +32,136 @@ from openedx.core.djangolib.markup import HTML, Text
   .course-info .safari-wrapper {
     padding-bottom: 0;
   }
+
 </style>
 
 <main id="main" aria-label="Content" tabindex="-1">
   <section class="home">
     <header>
-      <video tabindex="-1" class="background-video" id="background-video" data-media-target="videojs"
-        data-setup="{&quot;controls&quot;:true,&quot;autoplay&quot;:true,&quot;preload&quot;:&quot;none&quot;,&quot;muted&quot;:true,&quot;loop&quot;:true,&quot;fluid&quot;:false,&quot;aspectRatio&quot;:&quot;16:9&quot;}"
-        preload="none" loop muted autoplay>
-        <source src="https://aulasneo-public-images.s3.us-east-1.amazonaws.com/images/sabelity-banner.mp4"
-          type="video/mp4">
-      </video>
-
-      <div class="logo-banner">
-        <img class="logo-home" src="${static.url('images/logo.png')}" />
+      <div class="background-image-content">
+        <img class="background-image" src="${static.url('images/background.jpg')}" />
       </div>
       <div class="home-banner-info">
         <div class="left-section">
           <h2 class="home-banner-title">${homepage_overlay_html}</h2>
+          <p class="info-banner">Accede a educación de clase mundial de instituciones líderes. Aprende a tu propio ritmo y
+            alcanza tus objetivos con nuestro catálogo completo de cursos.</p>
           <div class="buttons-container">
-             <a class="sign-in-button" href="${settings.AUTHN_MICROFRONTEND_URL}/login${login_query()}">Quiero Aprender</a>
-             <a class="enroll-button" href="${settings.CMS_ROOT_URL}">Quiero Enseñar</a>
-            </div>
+             <a class="sign-in-button" href="${settings.AUTHN_MICROFRONTEND_URL}/login${login_query()}"> Empieza a Aprender</a>
+             <a class="enroll-button" href="${settings.CMS_ROOT_URL}">Empieza a Enseñar</a>
+          </div>
         </div>
       </div>
     </header>
   </section>
 </main>
 
-<%include file="${courses_list}" />
+<section id="featured-courses">
+  <div class="titles">Cursos Destacados</div>
+  <div class="featured-courses">
+    <div class="courses" aria-label="${_("List of Courses")}">
+      <ul class="courses-listing courses-list">
+        % for course in featured_courses:
+          <li class="courses-listing-item featured">
+            <%include file="course.html" args="course=course" />
+          </li>
+        % endfor
+      </ul>
+    </div>
+  </div>
+</section>
 
+<section id="all-courses">
+  <div class="titles">Todos los Cursos</div>
+  <%include file="${courses_list}" args="courses=all_courses" />
+</section>
+
+<section id="students">
+  <div class="title-students">Lo que Dicen Nuestros Estudiantes</div>
+  <div class="students-content">
+    <div class="students">
+      <div class="student-name-content">
+        <img class="student-image" src="${static.url('images/Container1.svg')}" />
+        <div class="student-name-prof">
+          <h4 class="student-name">Sara Jiménez</h4>
+          <p class="student-prof">Directora de Marketing</p>
+        </div>  
+      </div>
+      <div class="student-testimonie">Los cursos aquí transformaron mi carrera. La
+        calidad de la instrucción es sobresaliente.
+      </div>
+    </div>
+
+    <div class="students">
+      <div class="student-name-content">
+        <img class="student-image" src="${static.url('images/Container2.svg')}" />
+        <div class="student-name-prof">
+          <h4 class="student-name">Miguel Chen</h4>
+          <p class="student-prof">Ingeniero de Software</p>
+        </div>
+      </div>
+      <div class="student-testimonie">Aprendí más en 6 semanas que en todo mi
+        programa universitario.
+      </div>
+    </div>
+
+    <div class="students">
+      <div class="student-name-content">
+        <img class="student-image" src="${static.url('images/Container.svg')}" />
+        <div class="student-name-prof">
+          <h4 class="student-name">Emilia Rodríguez</h4>
+          <p class="student-prof">Empresaria</p>
+        </div>
+      </div>
+      <div class="student-testimonie">El conocimiento práctico adquirido ha sido
+        invaluable para mi negocio.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="certification-experts">
+  <div class="certification-experts-content">
+    <div class="experts-1">
+      <div class="title-experts">
+        <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21.92 11.4221C22.099 11.3431 22.2509 11.2134 22.3569 11.0489C22.4629 10.8845 22.5184 10.6925 22.5163 10.4969C22.5143 10.3012 22.4549 10.1104 22.3456 9.9482C22.2362 9.78596 22.0816 9.65937 21.901 9.58411L13.33 5.68011C13.0694 5.56126 12.7864 5.49976 12.5 5.49976C12.2136 5.49976 11.9306 5.56126 11.67 5.68011L3.10001 9.58011C2.92198 9.65809 2.77053 9.78625 2.66418 9.94893C2.55783 10.1116 2.50119 10.3018 2.50119 10.4961C2.50119 10.6905 2.55783 10.8806 2.66418 11.0433C2.77053 11.206 2.92198 11.3341 3.10001 11.4121L11.67 15.3201C11.9306 15.439 12.2136 15.5005 12.5 15.5005C12.7864 15.5005 13.0694 15.439 13.33 15.3201L21.92 11.4221Z" stroke="#0C0A09" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22.5 10.5V16.5" stroke="#0C0A09" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M6.5 13V16.5C6.5 17.2956 7.13214 18.0587 8.25736 18.6213C9.38258 19.1839 10.9087 19.5 12.5 19.5C14.0913 19.5 15.6174 19.1839 16.7426 18.6213C17.8679 18.0587 18.5 17.2956 18.5 16.5V13" stroke="#0C0A09" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>  
+        <h3 class="titles-sections">Aprendizaje con Expertos</h3>
+      </div>
+      <div class="experts-text-1">Aprende de expertos de la industria y profesionales con experiencia.
+        Nuestros cursos son diseñados e impartidos por profesionales que aportan
+        experiencia del mundo real al aula virtual. Obtén capacitación práctica y
+        conocimientos aplicables de inmediato.
+      </div>
+    </div>
+
+    <div class="certification-2">
+      <div class="title-certificate">
+        <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15.977 13.3899L17.492 21.9159C17.509 22.0163 17.4949 22.1195 17.4516 22.2116C17.4084 22.3038 17.338 22.3806 17.2499 22.4317C17.1619 22.4828 17.0603 22.5058 16.9588 22.4976C16.8573 22.4894 16.7607 22.4504 16.682 22.3859L13.102 19.6989C12.9292 19.5698 12.7192 19.5 12.5035 19.5C12.2878 19.5 12.0778 19.5698 11.905 19.6989L8.319 22.3849C8.24032 22.4493 8.14386 22.4882 8.04249 22.4964C7.94112 22.5046 7.83967 22.4817 7.75166 22.4308C7.66365 22.3798 7.59327 22.3032 7.54991 22.2112C7.50656 22.1192 7.49228 22.0162 7.509 21.9159L9.023 13.3899" stroke="#0C0A09" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12.5 14.5C15.8137 14.5 18.5 11.8137 18.5 8.5C18.5 5.18629 15.8137 2.5 12.5 2.5C9.18629 2.5 6.5 5.18629 6.5 8.5C6.5 11.8137 9.18629 14.5 12.5 14.5Z" stroke="#0C0A09" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>  
+        <h3 class="titles-sections">Certificación Reconocida</h3>
+      </div>
+
+      <div class="certification-text-2">
+        Obtén certificados reconocidos por empresas líderes en todo el mundo.
+        Nuestras certificaciones demuestran tu experiencia y compromiso con el
+        desarrollo profesional. Destaca en el mercado laboral con credenciales que
+        importan.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="buttons-container-footer">
+  <a class="sign-in-button" href="${settings.AUTHN_MICROFRONTEND_URL}/login${login_query()}"> Empieza a Aprender</a>
+  <a class="enroll-button" href="${settings.CMS_ROOT_URL}">Empieza a Enseñar</a>
+</div>
 
 % if show_homepage_promo_video:
   <section id="video-modal" class="modal home-page-video-modal video-modal">
