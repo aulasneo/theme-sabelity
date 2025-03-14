@@ -1,0 +1,296 @@
+<%page expression_filter="h"/>
+<%inherit file="base.html" />
+<%def name="online_help_token()"><% return "welcome" %></%def>
+<%namespace name='static' file='static_content.html'/>
+<%!
+  from django.conf import settings
+  from django.urls import reverse
+  from django.utils.translation import gettext as _
+  from urllib.parse import quote_plus
+  from openedx.core.djangolib.markup import HTML, Text
+%>
+<!-- <%block name="title">${_("Welcome")}</%block> -->
+<!-- <%block name="bodyclass">not-signedin index view-howitworks</%block> -->
+
+<%block name="content">
+
+    <section class="content-header">
+        <div class="background-image-content">
+          <img class="background-image" src="${static.url('images/Section.png')}" />
+        </div>
+        <div class="text-welcome-content">
+            <div class="wrapper-text-welcome">${_("Crea y Vende tus Cursos Online").format(
+                studio_name=settings.STUDIO_NAME
+            )}</div>
+            <p class="tagline">${_("Tu conocimiento es valioso. Compártelo con estudiantes de todo el mundo y genera ingresos sin comisiones.").format(
+            studio_name=settings.STUDIO_SHORT_NAME
+            )}</p>
+        </div>
+        <a href="${settings.LOGIN_URL}?next=${current_url}" class="cta-button">${_("Comienza Ahora")}</a>
+    </section>
+
+<section class="content-start">
+    <div class="titles">Cómo Comenzar</div>
+
+    <div class="start-content">
+        <div class="starts">
+            <div class="start-name-content">
+                <img class="start-image" src="${static.url('images/card1.png')}" />
+            </div>
+            <div class="start-name">Planifica tu Curso</div>
+            <div class="start-testimonie">Define tus objetivos, estructura el contenido y
+                diseña las evaluaciones para maximizar el
+                aprendizaje.
+            </div>
+        </div>
+
+        <div class="starts">
+            <div class="start-name-content">
+                <img class="start-image" src="${static.url('images/card2.png')}" />
+            </div>
+            <div class="start-name">Graba tu Contenido</div>
+            <div class="start-testimonie">Crea videos de alta calidad, materiales de
+                apoyo y recursos interactivos para tus
+                estudiantes.
+            </div>
+        </div>
+
+        <div class="starts">
+            <div class="start-name-content">
+                <img class="start-image" src="${static.url('images/card3.png')}" />
+            </div>
+            <div class="start-name">Lanza tu Curso</div>
+            <div class="start-testimonie">Publica tu curso y comienza a recibir
+                estudiantes de todo el mundo.
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="content-types">
+    <div class="titles">Tipos de Cursos</div>
+    <div class="type-content">
+
+        <div class="types">
+            <div class="type-name">Asincrónico</div>
+            <div class="type-description">Los estudiantes aprenden a su propio ritmo con
+                contenido pregrabado.
+            </div>
+        </div>
+
+        <div class="types">
+            <div class="type-name">Sesiones en Vivo</div>
+            <div class="type-description">Interactúa en tiempo real con tus estudiantes
+                mediante videoconferencias.
+            </div>
+        </div>
+
+        <div class="types">
+            <div class="type-name">Híbrido</div>
+            <div class="type-description">Combina contenido pregrabado con sesiones
+                en vivo para una experiencia completa.
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content-char">
+    <div class="titles">Características Destacadas</div>
+    <div class="char-content">
+        
+        <div class="char">
+            <div class="char-icon">
+                <img src="${static.url('images/SVG1.png')}" />
+            </div>
+            <div class="char-title">Gestión de Cursos</div>
+            <div class="char-description">Herramientas completas para crear y
+                administrar cursos.
+            </div>
+            <ul class="items">
+                <div class="items-content">
+                    <img src="${static.url('images/tilde.png')}" />
+                    <li>Crea cursos interactivos con múltiples formatos</li>
+                </div>
+                <div class="items-content">
+                    <img src="${static.url('images/tilde.png')}" />
+                    <li>Organiza el contenido en módulos y lecciones</li>
+                </div>
+                <div class="items-content">
+                    <img src="${static.url('images/tilde.png')}" />
+                    <li>Establece requisitos y rutas de aprendizaje</li>
+                </div>
+            </ul>
+        </div>
+
+        <div class="char">
+            <div class="char-icon">
+                <img src="${static.url('images/SVG2.png')}" />
+            </div>
+            <div class="char-title">Colaboración</div>
+            <div class="char-description">Fomenta la interacción entre estudiantes.
+            </div>
+            <ul class="items">
+                <div class="items-content">
+                    <img src="${static.url('images/tilde.png')}" />
+                    <li>Foros de discusión por curso</li>
+                </div>
+                <div class="items-content">
+                    <img src="${static.url('images/tilde.png')}" />
+                    <li>Grupos de estudio virtuales</li>
+                </div>
+                <div class="items-content">  
+                    <img src="${static.url('images/tilde.png')}" />
+                    <li>Proyectos colaborativos</li>
+                </div> 
+            </ul>
+        </div>
+
+        <div class="char">
+            <div class="char-icon">
+                <img src="${static.url('images/SVG3.png')}" />
+            </div>
+            <div class="char-title">Análisis Detallado</div>
+            <div class="char-description">Seguimiento del progreso y engagement.
+            </div>
+            <ul class="items">
+                <div class="items-content">
+                    <img src="${static.url('images/tilde.png')}" />
+                    <li>Estadísticas de participación</li>
+                </div>
+                <div class="items-content">
+                    <img src="${static.url('images/tilde.png')}" />
+                    <li>Informes de progreso detallados</li>
+                </div>
+                <div class="items-content">
+                    <img src="${static.url('images/tilde.png')}" />
+                    <li>Análisis de rendimiento</li>
+                </div>    
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="content-prof">
+    <div class="titles">Lo que Dicen los Profesores</div>
+
+    <div class="prof-content">
+        <div class="prof">
+          <div class="prof-name-content">
+            <img class="prof-image" src="${static.url('images/prof1.png')}" />
+            <div class="prof-testimonie">"La plataforma me ha permitido llegar a
+                estudiantes de toda Latinoamérica."
+            </div>
+            <div class="prof-name-prof">
+              <h4 class="prof-name">María González</h4>
+              <p class="prof-prof">Profesora de Marketing Digital</p>
+            </div>  
+          </div>
+        </div>
+
+        <div class="prof">
+            <div class="prof-name-content">
+              <img class="prof-image" src="${static.url('images/prof2.png')}" />
+              <div class="prof-testimonie">"Increíble la libertad para crear y vender mis
+                cursos sin comisiones."
+              </div>
+              <div class="prof-name-prof">
+                <h4 class="prof-name">Carlos Rodríguez</h4>
+                <p class="prof-prof">Instructor de Programación</p>
+              </div>  
+            </div>
+        </div>
+
+        <div class="prof">
+            <div class="prof-name-content">
+              <img class="prof-image" src="${static.url('images/prof3.png')}" />
+              <div class="prof-testimonie">"La mejor decisión para compartir mi
+                conocimiento y generar ingresos."
+              </div>
+              <div class="prof-name-prof">
+                <h4 class="prof-name">Ana Martínez</h4>
+                <p class="prof-prof">Coach de Negocios</p>
+              </div>  
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="content-suscribe">
+    <div class="form">
+        <div class="title-content">
+            <div class="title-suscribe">Suscríbete a nuestra newsletter</div>
+            <div class="suscribe-sub">Mantente actualizado sobre nuestras novedades</div>
+        </div>
+        <form id="newsletterForm" action="#" method="post" class="form-content">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" required>
+            <label for="email">Correo Electrónico</label>
+            <input type="email" id="email" name="email" required>
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="4"></textarea>
+            <button class="suscribe-button ">Suscribirse</button>
+        </form>
+    </div>
+</section>
+
+<!-- Modal de Confirmación -->
+<div id="modalConfirmacion" class="modal">
+    <div class="modal-content">
+        <span class="close" id="cerrarModal">&times;</span>
+        <p>¿Confirmas tu suscripción?</p>
+        <button class="btn-conf" id="confirmarEnvio">Aceptar</button>
+        <button class="btn-canc" id="cancelarEnvio">Cancelar</button>
+    </div>
+</div>
+
+<script>
+    document.getElementById('newsletterForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        document.getElementById('modalConfirmacion').style.display = 'flex';
+    });
+
+    document.getElementById('confirmarEnvio').addEventListener('click', function() {
+        const formData = {
+            name: document.getElementById('nombre').value,
+            email: document.getElementById('email').value,
+            message: document.getElementById('mensaje').value
+        };
+
+        console.log('Enviando datos:', formData);
+
+        fetch('/api/newsletter', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log('Respuesta recibida:', data);
+
+            document.getElementById('newsletterForm').reset();
+
+            document.getElementById('modalConfirmacion').style.display = 'none';
+        })
+        .catch(error => console.error('Error en la solicitud:', error));
+    });
+
+    document.getElementById('cancelarEnvio').addEventListener('click', function() {
+        document.getElementById('modalConfirmacion').style.display = 'none';
+    });
+
+    document.getElementById('cerrarModal').addEventListener('click', function() {
+        document.getElementById('modalConfirmacion').style.display = 'none';
+    });
+
+    window.addEventListener('click', function(event) {
+        const modal = document.getElementById('modalConfirmacion');
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+</script>
+
+</%block>
