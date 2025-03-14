@@ -41,7 +41,15 @@ body {
 }
 
 .global-header {
-    border-bottom: none;
+    border-bottom: 1px solid #E7E5E4;
+    padding: 1rem;
+}
+
+@media (min-width: 992px) {
+    .global-header .nav-links .main {
+        float: left;
+        margin: 10px 0 0 20px;
+    }
 }
 
 .titles {
@@ -103,7 +111,6 @@ body {
     height: 55px;
     width: 120px;
 }
-
 
 @media (max-width: 990px) {
     .search-container {
@@ -791,6 +798,58 @@ a:visited:not(.btn):focus {
 .pagination-btn:disabled {
     background-color: transparent;
     cursor: not-allowed;
+}
+
+
+// Discovery //
+
+@media screen and (min-width: 980px) {
+
+    .find-courses .courses-container .courses:not(.no-course-discovery),
+    .university-profile .courses-container .courses:not(.no-course-discovery) {
+        float: left;
+        display: block;
+        margin-right: 2.35765%;
+        width: 100%;
+    }
+}
+
+.titles-discovery {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 48px;
+    padding-top: 48px;
+}
+
+a:not(.btn),
+a:visited:not(.btn) {
+    color: #ffb740;
+    font: inherit;
+    text-decoration: none;
+    transition: all 0.1s linear 0s;
+}
+
+.mobile-menu {
+    border-top: 1px solid #ffb740;
+}
+
+.wrapper-search-context .discovery-search {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 1rem;
+    width: 100%;
+}
+
+.find-courses .wrapper-search-context {
+    margin: 0;
+}
+
+.find-courses .wrapper-search-context .wrapper-search-input {
+    width: auto;
 }
 
 // Fonts
