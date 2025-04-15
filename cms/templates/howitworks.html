@@ -223,74 +223,35 @@
             <div class="title-suscribe">Suscríbete a nuestra newsletter</div>
             <div class="suscribe-sub">Mantente actualizado sobre nuestras novedades</div>
         </div>
-        <form id="newsletterForm" action="#" method="post" class="form-content">
-            <label for="nombre">Nombre</label>
-            <input type="text" id="nombre" name="nombre" required>
-            <label for="email">Correo Electrónico</label>
-            <input type="email" id="email" name="email" required>
-            <label for="mensaje">Mensaje</label>
-            <textarea id="mensaje" name="mensaje" rows="4"></textarea>
-            <button class="suscribe-button ">Suscribirse</button>
+
+        <!-- Form Acumbamail -->
+        <form action="https://acumbamail.com/newform/subscribe/JnNo40HNT4eYB8Y0w8vbhMPC6BOK0esE9ThtuUp8u5a1Ob/54140/"
+            method="post" class="yourFormCustomContainer form-content">
+            <div class="yourFormCustomStyle">
+                <div style="width: 100%; position:relative; display: flex; flex-direction: column;">
+                    <label for="r0c0m1i1">Email</label><input id="r0c0m1i1" name="email_1" type="email" placeholder=""
+                        required="" />
+                    <!-- Do not delete the following fields, is important in order to protect you from spam :)
+                                No borres los siguientes campos, es importante para protegerte del spam :)  -->
+
+                    <input type="text" name="a1080879c" tabindex="-1" value=""
+                        style="position: absolute; left: -4900px;" aria-hidden="true" id="a1080879c"
+                        autocomplete="off" />
+
+                    <input type="email" name="b1080879c" tabindex="-1" value=""
+                        style="position: absolute; left: -5000px;" aria-hidden="true" id="b1080879c"
+                        autocomplete="off" />
+
+                    <input type="checkbox" name="c1080879c" tabindex="-1" style="position: absolute; left: -5100px;"
+                        aria-hidden="true" id="c1080879c" autocomplete="off" />
+                </div>
+            </div>
+            <input type="hidden" name="ok_redirect" id="id_redirect"
+                value="/*Puedes insertar aquí la url a la que quieres redirigir tras un registro válido */">
+            <input type="submit" value="Suscribirme a la lista" class="yourButtonCustomStyle">
         </form>
+        <!-- End Form -->
     </div>
 </section>
-
-<!-- Modal de Confirmación -->
-<div id="modalConfirmacion" class="modal">
-    <div class="modal-content">
-        <span class="close" id="cerrarModal">&times;</span>
-        <p>¿Confirmas tu suscripción?</p>
-        <button class="btn-conf" id="confirmarEnvio">Aceptar</button>
-        <button class="btn-canc" id="cancelarEnvio">Cancelar</button>
-    </div>
-</div>
-
-<script>
-    document.getElementById('newsletterForm').addEventListener('submit', function(event) {
-        event.preventDefault();
-
-        document.getElementById('modalConfirmacion').style.display = 'flex';
-    });
-
-    document.getElementById('confirmarEnvio').addEventListener('click', function() {
-        const formData = {
-            name: document.getElementById('nombre').value,
-            email: document.getElementById('email').value,
-            message: document.getElementById('mensaje').value
-        };
-
-        console.log('Enviando datos:', formData);
-
-        fetch('/api/newsletter', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(formData)
-        })
-        .then(response => response.json())
-        .then(data => {
-            console.log('Respuesta recibida:', data);
-
-            document.getElementById('newsletterForm').reset();
-
-            document.getElementById('modalConfirmacion').style.display = 'none';
-        })
-        .catch(error => console.error('Error en la solicitud:', error));
-    });
-
-    document.getElementById('cancelarEnvio').addEventListener('click', function() {
-        document.getElementById('modalConfirmacion').style.display = 'none';
-    });
-
-    document.getElementById('cerrarModal').addEventListener('click', function() {
-        document.getElementById('modalConfirmacion').style.display = 'none';
-    });
-
-    window.addEventListener('click', function(event) {
-        const modal = document.getElementById('modalConfirmacion');
-        if (event.target === modal) {
-            modal.style.display = 'none';
-        }
-    });
-</script>
 
 </%block>
