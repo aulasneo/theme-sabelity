@@ -37,105 +37,123 @@ organization_filters = [(code, code.capitalize()) for code in organization_filte
 %>
 
 <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const itemsPerPage = 4;
-    let currentPage = 1;
-    let visibleCards = [];
+document.addEventListener("DOMContentLoaded", () => {
+  const itemsPerPage = 4;
+  let currentPage = 1;
+  let visibleCards = [];  
 
-    const cards = Array.from(document.querySelectorAll('.courses-listing-item'));
-    const totalItems = cards.length;
-    const prevButton = document.getElementById('prev-page');
-    const nextButton = document.getElementById('next-page');
-    const paginationContainer = document.getElementById('pagination-numbers');
-    const noCoursesMessage = document.getElementById('no-courses-message');
-    const filterTheme = document.getElementById("filter-theme");
-    const filterOrganization = document.getElementById("filter-organization");
-    const filterLanguage = document.getElementById("filter-language");
+  const cards = Array.from(document.querySelectorAll('.courses-listing-item'));
+  const totalItems = cards.length;
+  const filterTheme = document.getElementById("filter-theme");
+  const filterOrganization = document.getElementById("filter-organization");
+  const filterLanguage = document.getElementById("filter-language");
+  const prevButton = document.getElementById('prev-page');
+  const nextButton = document.getElementById('next-page');
+  const paginationContainer = document.getElementById('pagination-numbers');
+  const noCoursesMessage = document.getElementById("no-courses-message");
 
-    function applyFilters() {
-      const selectedTheme = filterTheme.value;
-      const selectedOrganization = filterOrganization.value;
-      const selectedLanguage = filterLanguage.value;
+  function showPage(page) {
+    // Ocultar todas las tarjetas primero
+    cards.forEach(card => card.style.display = "none");
+    
+    // Mostrar solo las tarjetas de la página actual
+    const startIndex = (page - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    
+    // Asegurarse de no exceder el límite del array
+    const cardsToShow = visibleCards.slice(startIndex, Math.min(endIndex, visibleCards.length));
+    cardsToShow.forEach(card => card.style.display = "flex");
+  }
 
-      if (!selectedTheme && !selectedOrganization && !selectedLanguage) {
-        visibleCards = [...cards];
-      } else {
-        visibleCards = [];
-        for (let card of cards) {
-          const hasTheme = card.dataset.theme === selectedTheme || selectedTheme === "";
-          const hasOrganization = card.dataset.organization === selectedOrganization || selectedOrganization === "";
-          const hasLanguage = card.dataset.language === selectedLanguage || selectedLanguage === "";
+  function generatePaginationButtons(totalPages) {
+    paginationContainer.innerHTML = '';
+    const maxVisiblePages = 3;
+    
+    // Calcular el rango de páginas a mostrar
+    let startPage = Math.max(currentPage - Math.floor(maxVisiblePages / 2), 1);
+    let endPage = startPage + maxVisiblePages - 1;
+    
+    if (endPage > totalPages) {
+      endPage = totalPages;
+      startPage = Math.max(endPage - maxVisiblePages + 1, 1);
+    }
 
-          if (hasTheme && hasOrganization && hasLanguage) {
-            visibleCards.push(card);
-          }
-        }
+    // Botón Anterior
+    prevButton.disabled = currentPage === 1;
+    
+    // Botones de página (siempre 3)
+    for (let i = startPage; i <= endPage; i++) {
+      const button = document.createElement("button");
+      button.textContent = i;
+      button.classList.add("pagination-btn");
+      if (i === currentPage) button.classList.add("active");
+      button.addEventListener("click", () => {
+        currentPage = i;
+        updatePagination();
+      });
+      paginationContainer.appendChild(button);
+    }
+
+    // Botón Siguiente
+    nextButton.disabled = currentPage === totalPages || totalPages === 0;
+  }
+
+  function updatePagination() {
+    const totalPages = Math.ceil(visibleCards.length / itemsPerPage);
+    showPage(currentPage);
+    generatePaginationButtons(totalPages);
+  }
+
+  function applyFilters() {
+    const selectedTheme = filterTheme ? filterTheme.value : "";
+    const selectedOrganization = filterOrganization ? filterOrganization.value : "";
+    const selectedLanguage = filterLanguage ? filterLanguage.value : "";
+
+    visibleCards = [];
+
+    cards.forEach(card => {
+      const theme = card.dataset.theme || "";
+      const organization = card.dataset.organization || "";
+      const language = card.dataset.language || "";
+      
+      const isThemeValid = selectedTheme === "" || theme === selectedTheme;
+      const isOrganizationValid = selectedOrganization === "" || organization === selectedOrganization;
+      const isLanguageValid = selectedLanguage === "" || language === selectedLanguage;
+
+      if (isThemeValid && isOrganizationValid && isLanguageValid) {
+        visibleCards.push(card);
       }
-      noCoursesMessage.style.display = visibleCards.length > 0 ? 'none' : 'flex';
-      currentPage = 1;
+    });
+
+    noCoursesMessage.style.display = visibleCards.length > 0 ? "none" : "flex";
+    currentPage = 1;
+    updatePagination();
+  }
+
+  // Event listeners para los filtros
+  if (filterTheme) filterTheme.addEventListener("change", applyFilters);
+  if (filterOrganization) filterOrganization.addEventListener("change", applyFilters);
+  if (filterLanguage) filterLanguage.addEventListener("change", applyFilters);
+
+  // Event listeners para los botones de paginación
+  prevButton.addEventListener("click", () => {
+    if (currentPage > 1) {
+      currentPage--;
       updatePagination();
     }
-
-    function updatePagination() {
-      const totalPages = Math.ceil(visibleCards.length / itemsPerPage);
-      const start = (currentPage - 1) * itemsPerPage;
-      const end = start + itemsPerPage;
-
-      cards.forEach(card => {
-        if (!card.classList.contains('featured')) {
-          card.style.display = 'none';
-        }
-      });
-
-      visibleCards.slice(start, end).forEach(card => {
-        if (!card.classList.contains('featured')) {
-          card.style.display = 'block';
-        }
-      });
-
-      prevButton.disabled = currentPage === 1;
-      nextButton.disabled = currentPage >= totalPages;
-
-      generatePaginationButtons(totalPages);
-    }
-
-    function generatePaginationButtons(totalPages) {
-      paginationContainer.innerHTML = '';
-      for (let i = 1; i <= totalPages; i++) {
-        const button = document.createElement('button');
-        button.textContent = i;
-        button.classList.add('pagination-btn');
-        if (i === currentPage) {
-          button.classList.add('active');
-        }
-        button.addEventListener('click', () => {
-          currentPage = i;
-          updatePagination();
-        });
-        paginationContainer.appendChild(button);
-      }
-    }
-
-    prevButton.addEventListener('click', () => {
-      if (currentPage > 1) {
-        currentPage--;
-        updatePagination();
-      }
-    });
-
-    nextButton.addEventListener('click', () => {
-      if (currentPage < Math.ceil(visibleCards.length / itemsPerPage)) {
-        currentPage++;
-        updatePagination();
-      }
-    });
-
-    filterTheme.addEventListener("change", applyFilters);
-    filterOrganization.addEventListener("change", applyFilters);
-    filterLanguage.addEventListener("change", applyFilters);
-
-    applyFilters();
   });
+
+  nextButton.addEventListener("click", () => {
+    const totalPages = Math.ceil(visibleCards.length / itemsPerPage);
+    if (currentPage < totalPages) {
+      currentPage++;
+      updatePagination();
+    }
+  });
+
+  // Inicialización
+  applyFilters();
+});
 </script>
 
 <section class="courses-container">
@@ -179,19 +197,18 @@ organization_filters = [(code, code.capitalize()) for code in organization_filte
           <%include file="course.html" args="course=course" />
         </li>
         % endfor
-        <div id="no-courses-message" class="no-courses-message" style="display: none;">
+        <div id="no-courses-message" class="no-courses-message">
           ${_("No se encontraron cursos con los filtros seleccionados.")}
         </div>
       </ul>
     </div>
   </section>
 
-    <div class="pagination-container">
-      <div class="pagination-buttons">
-        <button id="prev-page" class="pagination-btn" disabled>${_("<")}</button>
-        <span id="pagination-numbers" class="pagination-numbers"></span>
-        <button id="next-page" class="pagination-btn">${_(">")}</button>
-      </div>
+  <div class="pagination-container">
+    <div class="pagination-buttons">
+      <button id="prev-page" class="pagination-btn" disabled>${_("<")}</button>
+      <span id="pagination-numbers" class="pagination-numbers"></span>
+      <button id="next-page" class="pagination-btn">${_(">")}</button>
     </div>
-
+  </div>
 </section>
