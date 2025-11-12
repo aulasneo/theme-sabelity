@@ -41,28 +41,78 @@ document.addEventListener("DOMContentLoaded", () => {
   const itemsPerPage = 4;
   let currentPage = 1;
   let visibleCards = [];  
+  let cards = [];
+  let filterTheme, filterOrganization, filterLanguage, prevButton, nextButton, paginationContainer, noCoursesMessage;
 
-  const cards = Array.from(document.querySelectorAll('.courses-listing-item'));
-  const totalItems = cards.length;
-  const filterTheme = document.getElementById("filter-theme");
-  const filterOrganization = document.getElementById("filter-organization");
-  const filterLanguage = document.getElementById("filter-language");
-  const prevButton = document.getElementById('prev-page');
-  const nextButton = document.getElementById('next-page');
-  const paginationContainer = document.getElementById('pagination-numbers');
-  const noCoursesMessage = document.getElementById("no-courses-message");
+  function initializeElements() {
+    // Seleccionar los elementos del DOM
+    cards = Array.from(document.querySelectorAll('.courses-listing-item'));
+    filterTheme = document.getElementById("filter-theme");
+    filterOrganization = document.getElementById("filter-organization");
+    filterLanguage = document.getElementById("filter-language");
+    prevButton = document.getElementById('prev-page');
+    nextButton = document.getElementById('next-page');
+    paginationContainer = document.getElementById('pagination-numbers');
+    noCoursesMessage = document.getElementById("no-courses-message");
+
+    // Inicializar los event listeners
+    if (filterTheme) filterTheme.addEventListener("change", applyFilters);
+    if (filterOrganization) filterOrganization.addEventListener("change", applyFilters);
+    if (filterLanguage) filterLanguage.addEventListener("change", applyFilters);
+
+    if (prevButton) {
+      prevButton.addEventListener("click", () => {
+        if (currentPage > 1) {
+          currentPage--;
+          updatePagination();
+        }
+      });
+    }
+
+    if (nextButton) {
+      nextButton.addEventListener("click", () => {
+        const totalPages = Math.ceil(visibleCards.length / itemsPerPage);
+        if (currentPage < totalPages) {
+          currentPage++;
+          updatePagination();
+        }
+      });
+    }
+  }
+
+  // Inicializar elementos y aplicar filtros
+  initializeElements();
 
   function showPage(page) {
-    // Ocultar todas las tarjetas primero
-    cards.forEach(card => card.style.display = "none");
+    console.log('Mostrando página', page, 'de', Math.ceil(visibleCards.length / itemsPerPage));
+    console.log('Total de tarjetas visibles:', visibleCards.length);
     
-    // Mostrar solo las tarjetas de la página actual
+    // Ocultar todas las tarjetas primero
+    cards.forEach(card => {
+      card.style.display = "none";
+    });
+    
+    // Mostrar siempre los cursos destacados
+    const featuredCards = Array.from(document.querySelectorAll('.courses-listing-item.featured'));
+    featuredCards.forEach(card => {
+      card.style.display = "flex";
+    });
+    
+    // Filtrar las tarjetas que no son destacadas
+    const nonFeaturedCards = visibleCards.filter(card => !card.classList.contains('featured'));
+    
+    // Mostrar las tarjetas de la página actual (sin contar las destacadas)
     const startIndex = (page - 1) * itemsPerPage;
     const endIndex = startIndex + itemsPerPage;
     
-    // Asegurarse de no exceder el límite del array
-    const cardsToShow = visibleCards.slice(startIndex, Math.min(endIndex, visibleCards.length));
-    cardsToShow.forEach(card => card.style.display = "flex");
+    console.log('Mostrando tarjetas del índice', startIndex, 'al', Math.min(endIndex, nonFeaturedCards.length) - 1);
+    
+    // Mostrar las tarjetas no destacadas de la página actual
+    for (let i = 0; i < nonFeaturedCards.length; i++) {
+      if (i >= startIndex && i < endIndex) {
+        nonFeaturedCards[i].style.display = "flex";
+      }
+    }
   }
 
   function generatePaginationButtons(totalPages) {
@@ -99,7 +149,19 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function updatePagination() {
-    const totalPages = Math.ceil(visibleCards.length / itemsPerPage);
+    // Contar solo las tarjetas no destacadas para la paginación
+    const nonFeaturedCards = visibleCards.filter(card => !card.classList.contains('featured'));
+    const totalPages = Math.max(1, Math.ceil(nonFeaturedCards.length / itemsPerPage));
+    
+    console.log('Actualizando paginación. Total de tarjetas visibles:', visibleCards.length);
+    console.log('Tarjetas no destacadas para paginación:', nonFeaturedCards.length);
+    console.log('Total de páginas:', totalPages);
+    
+    // Asegurarse de que currentPage sea válido
+    if (currentPage > totalPages) {
+      currentPage = totalPages > 0 ? totalPages : 1;
+    }
+    
     showPage(currentPage);
     generatePaginationButtons(totalPages);
   }
@@ -125,31 +187,13 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    noCoursesMessage.style.display = visibleCards.length > 0 ? "none" : "flex";
+    // Verificar si hay tarjetas visibles (contando solo las no destacadas para el mensaje)
+    const hasNonFeaturedCards = visibleCards.some(card => !card.classList.contains('featured'));
+    noCoursesMessage.style.display = hasNonFeaturedCards ? "none" : "flex";
+    
     currentPage = 1;
     updatePagination();
   }
-
-  // Event listeners para los filtros
-  if (filterTheme) filterTheme.addEventListener("change", applyFilters);
-  if (filterOrganization) filterOrganization.addEventListener("change", applyFilters);
-  if (filterLanguage) filterLanguage.addEventListener("change", applyFilters);
-
-  // Event listeners para los botones de paginación
-  prevButton.addEventListener("click", () => {
-    if (currentPage > 1) {
-      currentPage--;
-      updatePagination();
-    }
-  });
-
-  nextButton.addEventListener("click", () => {
-    const totalPages = Math.ceil(visibleCards.length / itemsPerPage);
-    if (currentPage < totalPages) {
-      currentPage++;
-      updatePagination();
-    }
-  });
 
   // Inicialización
   applyFilters();
@@ -190,7 +234,12 @@ document.addEventListener("DOMContentLoaded", () => {
     <div class="courses" aria-label="${_(" Lista de cursos")}">
       <ul class="courses-listing courses-list">
         % for course in courses:
-        <li class="courses-listing-item"
+        <%
+        # Verificar si el curso es destacado (ajusta esta condición según tu lógica de destacados)
+        is_featured = course._original_course.other_course_settings.get('course_theme') == 'featured' or \
+                     'featured' in (course._original_course.other_course_settings.get('tags', []) or [])
+        %>
+        <li class="courses-listing-item ${'featured' if is_featured else ''}"
           data-theme="${course._original_course.other_course_settings.get('course_theme', '')}"
           data-organization="${course._original_course.org or ''}"
           data-language="${course._original_course.language or ''}">
