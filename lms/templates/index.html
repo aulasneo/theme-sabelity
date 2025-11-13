@@ -11,14 +11,19 @@ from openedx.core.djangolib.markup import HTML, Text
 %>
 <%!
 import random
+import datetime
 %>
 
 <%
 # Copiamos la lista original de cursos para no modificarla
-all_courses = courses[:]  
+all_courses = courses[:]
 
-# Seleccionamos 2 cursos fijos para destacados sin afectar all_courses
-featured_courses = random.sample(all_courses, min(2, len(all_courses)))
+# Seleccionamos 2 cursos aleatorios para destacados (cambiarán en cada recarga)
+if all_courses:
+    # Usamos sample para selección sin repetición
+    featured_courses = random.sample(all_courses, min(2, len(all_courses)))
+else:
+    featured_courses = []
 %>
 
 <style>

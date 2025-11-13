@@ -234,11 +234,6 @@ document.addEventListener("DOMContentLoaded", () => {
     <div class="courses" aria-label="${_(" Lista de cursos")}">
       <ul class="courses-listing courses-list">
         % for course in courses:
-        <%
-        # Verificar si el curso es destacado (ajusta esta condición según tu lógica de destacados)
-        is_featured = course._original_course.other_course_settings.get('course_theme') == 'featured' or \
-                     'featured' in (course._original_course.other_course_settings.get('tags', []) or [])
-        %>
         <li class="courses-listing-item ${'featured' if is_featured else ''}"
           data-theme="${course._original_course.other_course_settings.get('course_theme', '')}"
           data-organization="${course._original_course.org or ''}"

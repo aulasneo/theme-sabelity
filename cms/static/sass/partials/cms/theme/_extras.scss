@@ -152,18 +152,10 @@ body {
     color: #0C0A09;
     display: flex;
     justify-content: center;
-    padding-top: 64px;
     text-align: center;
 }
 
-@media (max-width: 768px) {
-    .titles {
-        padding: 64px 64px 0;
-    }
-}
-
 // Start Section //
-
 .title-start {
     font-size: 28px;
     font-weight: 700;
@@ -215,6 +207,10 @@ body {
     height: 330px;
 }
 
+.content-start .titles {
+    padding: 64px 64px 0;
+}
+
 /* RESPONSIVE */
 @media (max-width: 768px) {
     .start-content {
@@ -223,7 +219,26 @@ body {
     }
 
     .starts {
-        width: auto;
+        width: 100%;
+        max-width: 100%;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .start-image {
+        width: 100%;
+        max-width: 245px;
+        height: auto;
+        aspect-ratio: 245/142;
+        margin: 0 auto;
+    }
+
+    /* Ensure consistent padding for all sections on mobile */
+    .content-header,
+    .type-content,
+    .char-content {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
     }
 }
 
@@ -328,7 +343,7 @@ body {
     }
 
     .char {
-        width: auto;
+        width: -webkit-fill-available;
     }
 }
 
@@ -452,7 +467,6 @@ body {
     color: #0C0A09;
     display: flex;
     justify-content: center;
-    width: 40%;
     flex-direction: column;
     flex-wrap: wrap;
     text-align: center;
@@ -498,6 +512,7 @@ body {
     font-weight: 400;
     color: #78716C;
     padding-bottom: 4rem;
+    text-align: center;
 }
 
 .yourButtonCustomStyle {

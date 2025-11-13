@@ -14,20 +14,20 @@
 
 <%block name="content">
 
-    <section class="content-header">
-        <div class="background-image-content">
-          <img class="background-image" src="${static.url('images/Section.png')}" />
-        </div>
-        <div class="text-welcome-content">
-            <div class="wrapper-text-welcome">${_("Crea y Vende tus Cursos Online").format(
-                studio_name=settings.STUDIO_NAME
-            )}</div>
-            <p class="tagline">${_("Tu conocimiento es valioso. Compártelo con estudiantes de todo el mundo y genera ingresos sin comisiones.").format(
-            studio_name=settings.STUDIO_SHORT_NAME
-            )}</p>
-        </div>
-        <a href="${settings.LOGIN_URL}?next=${current_url}" class="cta-button">${_("Comienza Ahora")}</a>
-    </section>
+<section class="content-header">
+    <div class="background-image-content">
+      <img class="background-image" src="${static.url('images/Section.png')}" />
+    </div>
+    <div class="text-welcome-content">
+        <div class="wrapper-text-welcome">${_("Crea y Vende tus Cursos Online").format(
+            studio_name=settings.STUDIO_NAME
+        )}</div>
+        <p class="tagline">${_("Tu conocimiento es valioso. Compártelo con estudiantes de todo el mundo y genera ingresos sin comisiones.").format(
+        studio_name=settings.STUDIO_SHORT_NAME
+        )}</p>
+    </div>
+    <a href="${settings.LOGIN_URL}?next=${current_url}" class="cta-button">${_("Comienza Ahora")}</a>
+</section>
 
 <section class="content-start">
     <div class="titles">Cómo Comenzar</div>
