@@ -3,6 +3,10 @@
 $sabelityOrange: #F19D3B;
 
 body {
+    font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+body {
     color: black;
 }
 
@@ -315,7 +319,7 @@ body {
     padding: 12px 32px;
     border-radius: 6px;
     color: black !important;
-    background: #ffb740;
+    background: $sabelityOrange;
     font-size: 14px !important;
     font-style: normal;
     font-family: 'Open Sans' !important;
@@ -338,7 +342,7 @@ body {
     padding: 12px 32px;
     border-radius: 6px;
     color: black !important;
-    background: #ffb740;
+    background: $sabelityOrange;
     font-size: 14px !important;
     font-style: normal;
     font-family: 'Open Sans' !important;
@@ -562,6 +566,7 @@ body {
         padding: 1%;
         padding-top: 1.5rem;
     }
+
     .custom-select {
         width: 22rem;
     }
@@ -691,13 +696,13 @@ body {
     gap: 25px;
     padding: 20px 0;
     margin: 0;
-    
+
     .featured {
         height: 100%;
         display: flex;
         flex-direction: column;
         box-sizing: border-box;
-        
+
         .course-info {
             display: flex;
             flex-direction: column;
@@ -725,23 +730,23 @@ body {
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
-    
+
     .course-info {
         display: flex;
         flex-direction: column;
         flex-grow: 1;
         padding: 16px;
         box-sizing: border-box;
-        
+
         .course-name {
             display: flex;
             flex-direction: column;
             flex-grow: 1;
-            
+
             .course-card-footer {
                 margin-top: auto;
                 padding-top: 10px;
-                
+
                 .learn-more {
                     margin: 0;
                     width: 100%;
@@ -846,14 +851,15 @@ a:visited:not(.btn):focus {
 
 .course-card-footer {
     margin-top: auto;
-    padding-top: 10px; /* Espacio adicional sobre el botón */
+    padding-top: 10px;
+    /* Espacio adicional sobre el botón */
 }
 
 .learn-more {
     padding: 12px 32px;
     border-radius: 6px;
     color: black !important;
-    background: #ffb740;
+    background: $sabelityOrange;
     margin-top: auto;
     text-align: center;
     display: inline-block;
@@ -993,14 +999,14 @@ a:visited:not(.btn):focus {
 
 a:not(.btn),
 a:visited:not(.btn) {
-    color: #ffb740;
+    color: $sabelityOrange;
     font: inherit;
     text-decoration: none;
     transition: all 0.1s linear 0s;
 }
 
 .mobile-menu {
-    border-top: 1px solid #ffb740;
+    border-top: 1px solid $sabelityOrange;
 }
 
 .wrapper-search-context .discovery-search {
@@ -1028,6 +1034,9 @@ a:visited:not(.btn) {
     display: flex;
     padding-top: 5rem;
     align-items: baseline;
+    max-width: 90%;
+    margin: 0 auto;
+    padding-bottom: 0;
 }
 
 @media screen and (max-width: 768px) {
@@ -1038,7 +1047,7 @@ a:visited:not(.btn) {
 }
 
 .course-info .course-sidebar header .social-sharing {
-   height: auto;
+    height: auto;
 }
 
 .container-about {
@@ -1047,6 +1056,7 @@ a:visited:not(.btn) {
 }
 
 .course-info .details {
+    font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
     float: left;
     margin-right: 0;
     width: 100%;
@@ -1075,7 +1085,6 @@ a:visited:not(.btn) {
 }
 
 .course-info header.course-profile .intro-inner-wrapper {
-    // height: 23rem;
     box-shadow: none;
 }
 
@@ -1183,7 +1192,7 @@ a:visited:not(.btn) {
     padding: 20px;
     border-radius: 20px;
     background: white;
-    color: #133979 !important;
+    color: $primary !important;
     text-decoration: none !important;
     text-shadow: none;
     text-transform: uppercase;
@@ -1197,13 +1206,13 @@ a:visited:not(.btn) {
 }
 
 .course-info header.course-profile .intro-inner-wrapper .intro .main-cta span.register:hover:not(:disabled) {
-    background: linear-gradient(0deg, #4e359e 0%, #1d3a66 100%);
+    background: $primary;
     color: white !important;
     border: 1px solid;
 }
 
 .course-info header.course-profile .intro-inner-wrapper .intro .main-cta strong:hover:not(:disabled) {
-    background: linear-gradient(0deg, #4e359e 0%, #1d3a66 100%);
+    background: $primary;
     color: white !important;
     border: 1px solid;
 }
@@ -1241,12 +1250,14 @@ a:visited:not(.btn) {
     font-size: 40px;
     text-transform: uppercase;
     color: #133979;
+    font-family: "Open Sans";
 }
 
 .course-staff h2 {
     font-size: 40px;
     text-transform: uppercase;
     color: #133979;
+    font-family: "Open Sans";
 }
 
 .courses-container .courses {
@@ -1270,6 +1281,12 @@ a:visited:not(.btn) {
 
     .home-banner-title {
         font-size: 3rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .heading-group h1 {
+        font-size: 2.5rem;
     }
 }
 
